@@ -8,11 +8,14 @@ namespace TodoManager_Service_layer
         //private int nextId = 1;
 
         private readonly ToDoStorage _storage;
+        private readonly FileStorage _fileStorage;
 
-        public TodoService(ToDoStorage storage)
+        public TodoService(FileStorage file)
         {
-            this._storage = storage;
+            _fileStorage = file;
+            this._storage = _fileStorage.Load();
         }
+
 
         public IReadOnlyList<TodoItem> GetAll()
         {
@@ -44,6 +47,8 @@ namespace TodoManager_Service_layer
             TodoItem todoItem = new TodoItem(_storage.Nextid, title, description, dueDate);
             _storage.ToDos.Add(todoItem);
             _storage.Nextid++;
+
+            _fileStorage.Save(_storage);
         }
         public void Complete(int id)
         {
@@ -61,7 +66,8 @@ namespace TodoManager_Service_layer
 
             if (todo == null)
                 throw new ArgumentException("Няма задача с такова ID");
-
+            _storage.ToDos.Remove(todo);
+            _fileStorage.Save(_storage);
             
 
         }

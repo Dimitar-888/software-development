@@ -1,4 +1,6 @@
-﻿namespace TodoManager_Service_layer
+﻿using System.Text.Json.Serialization;
+
+namespace TodoManager_Service_layer
 {
     internal class TodoItem
     {
@@ -36,6 +38,8 @@
                 dueDate = value;
             }
         }
+
+        [JsonInclude]
         public bool IsCompleted
         {
             get
@@ -48,6 +52,8 @@
             }
         }
 
+        public TodoItem()
+        { }
         public TodoItem(int id, string title, string description, DateTime dueDate)
         {
             if (id <= 0)
